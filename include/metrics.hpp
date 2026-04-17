@@ -6,14 +6,19 @@
 
 class Metric {
 private: 
-   // Stock allStocks; 
-   
+   int* allStocks; //store the identifier off the stocks (all stocks in the program )
   
 
 public:   
     Metric();
   
     virtual ~Metric();
+
+    void addStock();
+
+    int *getStocks();
+
+    int calculateElementaryReturn(int i);
 
     void calculateRet();
 
@@ -23,7 +28,7 @@ public:
 
     void calculateCons();
 
-    void createQuery();
+    void createConsult(); //re ordened the stocks array
        
 };
 

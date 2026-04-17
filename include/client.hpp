@@ -6,8 +6,10 @@
 
 class Client {
 private: 
-    int identifier;  
-    //stock stocks[];   
+    int stockIdentifier;  
+    int *clientStocks;   //store a array with the stocks stockIdentifier
+    int clientStocksCapacity;
+    int clientStocksSize
 
 protected:
   
@@ -21,14 +23,14 @@ public:
 
     int getIdentifier() const;
 
-    //acoes getStocks();
+    int* getStocks();
 
     void setIdentifier(int identifier);  
 
 
-    void buyStocks(int identifier); 
+    void buyStocks(int stockIdentifier); 
 
-    void sellStocks ();
+    void sellStocks (int stockIdentifier);
 
     void consultStocks(int acoes);
 };

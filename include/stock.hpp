@@ -7,7 +7,8 @@
 class Stock {
 private: 
     int identifier; 
-    int prices[]; 
+    double* prices; 
+
        
 
 protected:
@@ -24,9 +25,7 @@ public:
 
     void setIdentifier(int identifier);    
 
-    int calculateElementaryReturn(int index);
-
-    void addPrice();
+    void addPrice(double newPrice);
 };
 
 #endif
