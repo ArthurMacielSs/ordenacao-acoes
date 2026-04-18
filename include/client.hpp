@@ -6,20 +6,20 @@
 
 class Client {
 private: 
-    int stockIdentifier;  
+   int stockIdentifier;  
     int *clientStocks;   //store a array with the stocks stockIdentifier
     int clientStocksCapacity;
-    int clientStocksSize
+    int clientStocksSize;
 
-protected:
-  
+
+
 
 public:   
     Client();
 
     Client(int identifier);
-  
-    virtual ~Cliente();
+
+    ~Client();
 
     int getIdentifier() const;
 
@@ -33,6 +33,8 @@ public:
     void sellStocks (int stockIdentifier);
 
     void consultStocks(int acoes);
+
+    void orderStocks (Stock* ordenedStocks);
 };
 
 #endif

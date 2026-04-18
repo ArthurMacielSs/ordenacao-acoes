@@ -7,17 +7,21 @@
 
 class Manager {
 private: 
-       int Clientes[]; //the clients id
+    int *Clientes; //the clients id
        //Metrics (save the stocks and do the accounts)
 
+    void readFile();
+
+    void writeFile();
 protected:
-  
+
 
 public:   
     Manager();
- 
-virtual ~Manager();
-//This class will manage the file logic, the 
+
+ ~Manager();
+
+ void openFile();
 };
 
 #endif

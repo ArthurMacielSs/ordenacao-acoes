@@ -6,16 +6,12 @@
 
 class Stock {
 private: 
-    int identifier; 
+    int identifier;     
     double* prices; 
-
-       
-
-protected:
-  
-
-public:   
- Stock();
+    protected:
+    
+    public:   
+     Stock();
 
  Stock(int identifier);
   
