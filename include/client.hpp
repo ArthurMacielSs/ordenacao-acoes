@@ -9,17 +9,14 @@ private:
     int stockIdentifier;  
     int *clientStocks;   //store a array with the stocks stockIdentifier
     int clientStocksCapacity;
-    int clientStocksSize
-
-protected:
-  
+    int clientStocksSize;
 
 public:   
     Client();
 
     Client(int identifier);
   
-    virtual ~Cliente();
+    ~Client();
 
     int getIdentifier() const;
 
@@ -27,12 +24,13 @@ public:
 
     void setIdentifier(int identifier);  
 
-
     void buyStocks(int stockIdentifier); 
 
     void sellStocks (int stockIdentifier);
 
     void consultStocks(int acoes);
+
+    void orderStocks (Stock* ordenedStocks);
 };
 
 #endif

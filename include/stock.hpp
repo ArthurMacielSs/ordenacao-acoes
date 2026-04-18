@@ -9,10 +9,7 @@ private:
     int identifier; 
     double* prices; 
 
-       
-
 protected:
-  
 
 public:   
  Stock();
