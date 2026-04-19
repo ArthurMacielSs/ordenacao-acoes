@@ -14,7 +14,7 @@
     }
 
     int Client::getIdentifier() const{
-        
+        return clientIdentifier;
     }
 
     int* getStocks();

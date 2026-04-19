@@ -10,9 +10,6 @@ private:
     MyVector<Client> clients;  //the clients id
     Metric stockManager;   //Metrics (save the stocks and do the accounts)
 
-    void readFile();
-
-    void writeFile();
 protected:
 
 
@@ -24,6 +21,10 @@ public:
  void createClient(int id);
 
  void createStock(int id);
+
+ void printAllClients();
+
+ void printAllStocks();
 };
 
 #endif

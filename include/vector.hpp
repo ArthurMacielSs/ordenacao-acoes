@@ -22,18 +22,49 @@ private:
     }
 
 public:
+//checkar se essa criação não pode dar problema 
     MyVector() {
         capacity = 10; 
         size = 0;
         data = new T[capacity];
     }
 
+
     virtual ~MyVector() {
         delete[] data;
     }
 
+    MyVector(const MyVector& other) {
+        capacity = other.capacity;
+        size = other.size;
+        
+        data = new T[capacity]; 
+        
+        for (int i = 0; i < size; i++) {
+            data[i] = other.data[i];
+        }
+    }
 
-    void push_back(const T& element) {
+    MyVector& operator=(const MyVector& other) {
+        if (this == &other) {
+            return *this; 
+        }
+
+        delete[] data; 
+
+        capacity = other.capacity;
+        size = other.size;
+        
+        data = new T[capacity];
+
+        for (int i = 0; i < size; i++) {
+            data[i] = other.data[i]; 
+        }
+
+        return *this;
+    }
+
+    void pushBack(const T& element) {
         if (size == capacity) {
             resize(); 
         }

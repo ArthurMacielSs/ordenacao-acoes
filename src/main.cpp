@@ -49,11 +49,12 @@ int main() {
            // std::cout << "Unknown command letter: " << command << "\n";
         }
        
-        
+       
         //std::cout << line << "\n"; 
         //std::cout << "\n";
     }
-
+        manager.printAllClients();
+        manager.printAllStocks();
 
     return 0;
 }

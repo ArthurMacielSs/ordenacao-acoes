@@ -6,7 +6,7 @@
 
 class Stock {
 private: 
-    int identifier;
+    int stockIdentifier;
     int wParameter;     
     double* prices; 
 
@@ -15,7 +15,7 @@ private:
     public:   
      Stock();
 
- Stock(int identifier);
+    Stock(int identifier);
   
     virtual ~Stock();
 

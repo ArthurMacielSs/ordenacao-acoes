@@ -2,6 +2,7 @@
 #define METRICS_HPP
 
 #include "stock.hpp"
+#include "vector.hpp"
 #include <string>
 
 class Metric {
@@ -12,7 +13,7 @@ private:
 public:   
     Metric();
   
-    virtual ~Metric();
+    ~Metric();
 
     void addStock(int id);
 
@@ -29,6 +30,8 @@ public:
     void calculateCons();
 
     void createConsult(); //re ordened the stocks array
+
+    void printStocks();
        
 };
 
