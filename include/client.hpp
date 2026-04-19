@@ -2,12 +2,14 @@
 #define CLIENT_HPP
 
 #include "stock.hpp"
+#include "vector.hpp"
 #include <string>
 
 class Client {
 private: 
-   int stockIdentifier;  
-    int *clientStocks;   //store a array with the stocks stockIdentifier
+    int clientIdentifier;
+    int stockIdentifier;  
+    MyVector <Stock> clientStocks;   
     int clientStocksCapacity;
     int clientStocksSize;
 

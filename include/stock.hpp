@@ -6,8 +6,10 @@
 
 class Stock {
 private: 
-    int identifier;     
+    int identifier;
+    int wParameter;     
     double* prices; 
+
     protected:
     
     public:   
@@ -16,6 +18,10 @@ private:
  Stock(int identifier);
   
     virtual ~Stock();
+
+    void setWparameter(int wConst);
+
+    void createPricesArray(int wParameter);
 
     int getIdentifier() const;
 

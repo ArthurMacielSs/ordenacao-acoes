@@ -1,12 +1,12 @@
 #ifndef METRICS_HPP
 #define METRICS_HPP
 
-
+#include "stock.hpp"
 #include <string>
 
 class Metric {
 private: 
-   int* allStocks; //store the identifier off the stocks (all stocks in the program )
+   MyVector<Stock> stocks; //store the identifier off the stocks (all stocks in the program )
   
 
 public:   
@@ -14,7 +14,7 @@ public:
   
     virtual ~Metric();
 
-    void addStock();
+    void addStock(int id);
 
     int *getStocks();
 

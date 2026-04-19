@@ -1,14 +1,14 @@
 #ifndef MANAGER_HPP
 #define MANAGER_HPP
 
-#include "stock.hpp"
 #include "client.hpp"
 #include "metrics.hpp"
+#include "vector.hpp"
 
 class Manager {
 private: 
-    int *Clientes; //the clients id
-       //Metrics (save the stocks and do the accounts)
+    MyVector<Client> clients;  //the clients id
+    Metric stockManager;   //Metrics (save the stocks and do the accounts)
 
     void readFile();
 
@@ -21,7 +21,9 @@ public:
 
  ~Manager();
 
- void openFile();
+ void createClient(int id);
+
+ void createStock(int id);
 };
 
 #endif
