@@ -26,7 +26,17 @@
         for(int i=0; i < stocks.getSize(); i++){
         stocks[i].setWparameter(wParameter);
     }
+    } 
+    void Metric::setStockPrice(int stockId, double price){
+            stocks[stockId].addPrice(price);
     }
+
+    void Metric::printPrices(){
+        for (int i=0; i<stocks.getSize(); i++){
+            stocks[i].printPrices();
+            std::cout<<'\n';
+    }
+}
 
     int calculateElementaryReturn(int i);
 
@@ -40,14 +50,14 @@
 
     void createConsult(); //re ordened the stocks array
 
-    void Metric::setStockPrice(int stockId, double price){
-            stocks[stockId].addPrice(price);
+    /*const Stock* getStockById(int stockId) const {
+        for (int i = 0; i < stocks.getSize(); i++) {
+            if (stocks[i].getIdentifier() == stockId) {
+                return &stocks[i]; // Found it! Return the address.
+            }
+        }
+        return nullptr; // Stock ID not found in the system
     }
-
-    void Metric::printPrices(){
-        for (int i=0; i<stocks.getSize(); i++){
-            stocks[i].printPrices();
-            std::cout<<'\n';
-    }
-}
+   
+}*/
        

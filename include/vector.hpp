@@ -90,6 +90,26 @@ public:
     void clear() {
         size = 0; 
     }
+
+
+// Removes the element at the specified index and shifts the rest to the left
+    void removeAt(int index) {
+        // 1. Safety check: make sure the index actually exists
+        if (index < 0 || index >= size) {
+            return; // Invalid index, do nothing (or you could throw an error)
+        }
+
+        // 2. Shift all elements from the right of the index to the left
+        for (int i = index; i < size - 1; i++) {
+            data[i] = data[i + 1];
+        }
+
+        // 3. Decrease the size counter
+        // The last element is still in memory, but since 'size' is smaller,
+        // the vector pretends it doesn't exist anymore and will overwrite 
+        // it during the next pushBack().
+        size--;
+    }
 };
 
 #endif

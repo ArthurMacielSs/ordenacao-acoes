@@ -9,12 +9,7 @@ class Client {
 private: 
     int clientIdentifier;
     int stockIdentifier;  
-    MyVector <Stock> clientStocks;   
-    int clientStocksCapacity;
-    int clientStocksSize;
-
-
-
+    MyVector <int> clientStocks;   
 
 public:   
     Client();
@@ -29,14 +24,15 @@ public:
 
     void setIdentifier(int identifier);  
 
-
-    void buyStocks(int stockIdentifier); 
+    void buyStocks(int buyedStockId); 
 
     void sellStocks (int stockIdentifier);
 
     void consultStocks(int acoes);
 
     void orderStocks (Stock* ordenedStocks);
+
+    void printStocks();
 };
 
 #endif

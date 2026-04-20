@@ -32,7 +32,12 @@ public:
 
  void printPrices();
 
- 
+ void clientBuyStock(int clientId, int stockId);
+
+ void clientSellStock(int clientId, int stockId);
+
+ void printClientsStocks(); //test function
+
 };
 
 #endif

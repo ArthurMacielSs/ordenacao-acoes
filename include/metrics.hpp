@@ -17,8 +17,6 @@ public:
 
     void addStock(int id);
 
-    int *getStocks();
-
     int calculateElementaryReturn(int i);
 
     void calculateRet();

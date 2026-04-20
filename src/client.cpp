@@ -1,3 +1,4 @@
+#include <iostream>
 #include "client.hpp"
 
  
@@ -17,14 +18,27 @@
         return clientIdentifier;
     }
 
+    void Client::buyStocks(int stockIdentifier){
+        clientStocks.pushBack(stockIdentifier);
+
+    }  
+    void Client::sellStocks (int stockIdentifier){
+        for (int i=0; i<clientStocks.getSize(); i++){
+            if(clientStocks[i]==stockIdentifier){
+                clientStocks.removeAt(i);
+            }
+        }
+            
+    }
+
+    void Client::printStocks(){
+        for (int i=0; i<clientStocks.getSize(); i++){
+            std::cout<<clientStocks[i]<<" ";
+        }
+    }
     int* getStocks();
 
     void setIdentifier(int identifier);  
-
-
-    void buyStocks(int stockIdentifier); 
-
-    void sellStocks (int stockIdentifier);
 
     void consultStocks(int acoes);
 

@@ -42,3 +42,25 @@ void Manager::createStock(int id){
  void Manager::printPrices(){
     stockManager.printPrices();
  }
+
+ void Manager::clientBuyStock(int clientId, int stockId){
+        clients[clientId].buyStocks(stockId);
+
+        //trocar stock id para obj de stock 
+        //fazer função getstock de metrics para retornar a stock 
+
+ }
+
+ void Manager::clientSellStock(int clientId, int stockId){
+        clients[clientId].sellStocks(stockId);
+ }
+
+ void Manager::printClientsStocks(){
+    for (int i=0; i<clients.getSize(); i++){
+        std::cout<<"client" << clients[i].getIdentifier()<< " ";
+        clients[i].printStocks();
+        std::cout<<"\n";
+    }
+ }
+
+

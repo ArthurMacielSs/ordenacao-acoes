@@ -54,6 +54,21 @@ int main() {
             manager.setPrice(stock,price);
         }
 
+        else if(command== 'B'){
+            int client, stock;
+            SeparetedLineIterator >> client;
+            SeparetedLineIterator >> stock;
+            manager.clientBuyStock(client, stock);
+        }
+
+        else if(command == 'V'){
+            int client, stock;
+            SeparetedLineIterator >> client;
+            SeparetedLineIterator >> stock;
+            manager.clientSellStock(client, stock);
+
+        }
+
         else {
            // std::cout << "Unknown command letter: " << command << "\n";
         }
@@ -64,9 +79,7 @@ int main() {
     }
         //manager.printAllClients();
         //manager.printAllStocks();
-        
-        manager.printPrices();
-      
-
+        //manager.printPrices();
+        manager.printClientsStocks();
     return 0;
 }
