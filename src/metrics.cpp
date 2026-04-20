@@ -22,6 +22,12 @@
     std::cout << "\n";
     }
 
+    void Metric::setWparameter(int wParameter){
+        for(int i=0; i < stocks.getSize(); i++){
+        stocks[i].setWparameter(wParameter);
+    }
+    }
+
     int calculateElementaryReturn(int i);
 
     void calculateRet();

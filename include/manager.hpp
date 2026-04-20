@@ -25,6 +25,12 @@ public:
  void printAllClients();
 
  void printAllStocks();
+
+ void setWParameter(int wParameter);
+
+ void setPrice (int stockId, double price);
+
+ 
 };
 
 #endif

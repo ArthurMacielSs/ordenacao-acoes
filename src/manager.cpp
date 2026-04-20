@@ -30,3 +30,11 @@ void Manager::createStock(int id){
     stockManager.printStocks();
 
  }
+
+ void Manager::setWParameter(int wParameter){
+    stockManager.setWparameter(wParameter);
+ }
+
+  void Manager::setPrice (int stockId, double price){
+    int tamArray = 
+ }

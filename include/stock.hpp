@@ -3,12 +3,17 @@
 
 
 #include <string>
+#include "vector.hpp"
 
 class Stock {
 private: 
     int stockIdentifier;
     int wParameter;     
-    double* prices; 
+    MyVector<double> prices; 
+
+
+    void createPricesArray();
+
 
     protected:
     
@@ -20,9 +25,7 @@ private:
     virtual ~Stock();
 
     void setWparameter(int wConst);
-
-    void createPricesArray(int wParameter);
-
+   
     int getIdentifier() const;
 
     void setIdentifier(int identifier);    

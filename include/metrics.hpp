@@ -32,6 +32,8 @@ public:
     void createConsult(); //re ordened the stocks array
 
     void printStocks();
+
+    void setWparameter(int wParameter);
        
 };
 

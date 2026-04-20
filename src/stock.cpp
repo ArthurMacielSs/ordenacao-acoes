@@ -1,7 +1,8 @@
 #include "stock.hpp"
 
     Stock::Stock(){
-        
+        wParameter=0;
+
     }
     Stock::Stock(int identifier){
         stockIdentifier=identifier;
@@ -11,17 +12,22 @@
 
     }
 
-    void setWparameter(int wConst);
+    void Stock::setWparameter(int wConst){
+        wParameter = wConst;
+    }
 
-    void createPricesArray(int wParameter);
 
     int Stock::getIdentifier() const{
         return stockIdentifier;
 
     }
 
-    void setIdentifier(int identifier);    
+    void Stock::setIdentifier(int identifier){
+        stockIdentifier = identifier;
+    } 
 
-    void addPrice(double newPrice);
+    void Stock::addPrice(double newPrice){
+        prices.pushBack(newPrice);
+    }
 
 

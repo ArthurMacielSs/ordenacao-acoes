@@ -29,6 +29,7 @@ int main() {
             {
                 //std::cout << metrics;
             }
+            manager.setWParameter(wParameter);
         } 
 
         else if (command == 'U') {
@@ -43,6 +44,13 @@ int main() {
             SeparetedLineIterator >> stockId;
             manager.createStock(stockId);
             //std::cout << stockId;
+        }
+
+        else if(command == 'P'){
+            int stock;
+            double price;
+            SeparetedLineIterator >> stock;
+            SeparetedLineIterator >> price;
         }
 
         else {
