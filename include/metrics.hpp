@@ -34,6 +34,10 @@ public:
     void printStocks();
 
     void setWparameter(int wParameter);
+
+    void setStockPrice(int stockId, double price);
+
+    void printPrices();
        
 };
 

@@ -51,6 +51,7 @@ int main() {
             double price;
             SeparetedLineIterator >> stock;
             SeparetedLineIterator >> price;
+            manager.setPrice(stock,price);
         }
 
         else {
@@ -61,8 +62,11 @@ int main() {
         //std::cout << line << "\n"; 
         //std::cout << "\n";
     }
-        manager.printAllClients();
-        manager.printAllStocks();
+        //manager.printAllClients();
+        //manager.printAllStocks();
+        
+        manager.printPrices();
+      
 
     return 0;
 }

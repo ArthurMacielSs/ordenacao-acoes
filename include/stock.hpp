@@ -31,6 +31,8 @@ private:
     void setIdentifier(int identifier);    
 
     void addPrice(double newPrice);
+
+    void printPrices();
 };
 
 #endif

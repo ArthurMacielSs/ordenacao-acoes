@@ -30,6 +30,8 @@ public:
 
  void setPrice (int stockId, double price);
 
+ void printPrices();
+
  
 };
 

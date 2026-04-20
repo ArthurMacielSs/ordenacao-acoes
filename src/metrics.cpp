@@ -39,4 +39,15 @@
     void calculateCons();
 
     void createConsult(); //re ordened the stocks array
+
+    void Metric::setStockPrice(int stockId, double price){
+            stocks[stockId].addPrice(price);
+    }
+
+    void Metric::printPrices(){
+        for (int i=0; i<stocks.getSize(); i++){
+            stocks[i].printPrices();
+            std::cout<<'\n';
+    }
+}
        

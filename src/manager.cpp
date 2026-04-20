@@ -36,5 +36,9 @@ void Manager::createStock(int id){
  }
 
   void Manager::setPrice (int stockId, double price){
-    int tamArray = 
+    stockManager.setStockPrice(stockId, price);
+ }
+
+ void Manager::printPrices(){
+    stockManager.printPrices();
  }

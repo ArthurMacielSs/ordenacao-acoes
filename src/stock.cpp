@@ -1,4 +1,5 @@
 #include "stock.hpp"
+#include <iostream>
 
     Stock::Stock(){
         wParameter=0;
@@ -30,4 +31,11 @@
         prices.pushBack(newPrice);
     }
 
+    void Stock::printPrices(){
+    std::cout << "ação "<< stockIdentifier<< " ";
+        for (int i=0; i<prices.getSize(); i++){
+            std::cout << prices[i]<< " ";
+        }
+        //std::cout<<prices.getSize() << " " << prices.getCapacity();
+    }
 
