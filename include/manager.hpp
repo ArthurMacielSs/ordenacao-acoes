@@ -10,6 +10,7 @@ private:
     MyVector<Client> clients;  //the clients id
     Metric stockManager;   //Metrics (save the stocks and do the accounts)
 
+
 protected:
 
 
@@ -22,22 +23,25 @@ public:
 
  void createStock(int id);
 
- void printAllClients();
-
- void printAllStocks();
-
  void setWParameter(int wParameter);
 
  void setPrice (int stockId, double price);
-
- void printPrices();
 
  void clientBuyStock(int clientId, int stockId);
 
  void clientSellStock(int clientId, int stockId);
 
- void printClientsStocks(); //test function
+ void allowedMetrics(int ret, int avgret, int stab, int cons);
 
+
+
+ /*TEST METHODS*/
+ void printAllClients();
+ void printPrices();
+ void printAllStocks();
+ void printClientsStocks(); 
+ void printMetricsRestriction();
+ 
 };
 
 #endif

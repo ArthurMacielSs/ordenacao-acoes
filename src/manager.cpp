@@ -63,4 +63,14 @@ void Manager::createStock(int id){
     }
  }
 
+ void Manager::allowedMetrics(int ret, int avgret, int stab, int cons){
+   stockManager.setMetricsRestriction(ret,avgret, stab, cons);
+ }
+
+ void Manager::printMetricsRestriction(){
+   stockManager.printMetricsRestriction();
+ }
+
+
+
 

@@ -24,12 +24,26 @@ int main() {
         if (command == 'M') {
             SeparetedLineIterator >> wParameter;
             std::string metrics;
+            int ret=0, avgret=0, stab=0, cons=0;
             //std::cout << wParameter;
             while (SeparetedLineIterator >> metrics)
             {
-                //std::cout << metrics;
+                if(metrics=="RET"){
+                    ret =1;
+                }
+                else if(metrics =="AVGRET"){
+                    avgret =1;
+                }
+                 else if(metrics =="STAB"){
+                    stab =1;
+                }
+                else if(metrics=="CONS"){
+                    cons =1;
+                }
+
             }
             manager.setWParameter(wParameter);
+            manager.allowedMetrics(ret,avgret,stab,cons);
         } 
 
         else if (command == 'U') {
@@ -69,6 +83,14 @@ int main() {
 
         }
 
+         else if(command == 'Q'){
+            //zera td
+            //faz o sort da primeira (soma pontuação)
+            //faz o sort da segunda (soma pontuação)
+            //faz o sort de todas (gera pontuação final )
+            
+        }
+
         else {
            // std::cout << "Unknown command letter: " << command << "\n";
         }
@@ -80,6 +102,7 @@ int main() {
         //manager.printAllClients();
         //manager.printAllStocks();
         //manager.printPrices();
-        manager.printClientsStocks();
+        //manager.printClientsStocks();
+        //manager.printMetricsRestriction();
     return 0;
 }

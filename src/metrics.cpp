@@ -38,6 +38,36 @@
     }
 }
 
+
+
+    void Metric::setMetricsRestriction(int ret, int avgret, int stab, int cons ){
+        retAllow = ret;
+        avgretAllow = avgret;
+        stabAllow = stab;
+        consAllow = cons;
+
+    }
+
+    int Metric::getRet(){
+        return retAllow;
+    }
+    int Metric::getAvgret(){
+        return avgretAllow;
+    }
+    int Metric::getStab(){
+        return stabAllow;
+    }
+    int Metric::getCons(){
+        return consAllow;
+    }
+
+    void Metric::printMetricsRestriction(){
+        std::cout<< "ret " << getRet();
+        std::cout<< "avgret " << getAvgret();
+        std::cout<< "stab " << getStab();
+        std::cout<< "cons " << getCons();
+    }
+
     int calculateElementaryReturn(int i);
 
     void calculateRet();
@@ -49,7 +79,6 @@
     void calculateCons();
 
     void createConsult(); //re ordened the stocks array
-
     /*const Stock* getStockById(int stockId) const {
         for (int i = 0; i < stocks.getSize(); i++) {
             if (stocks[i].getIdentifier() == stockId) {
