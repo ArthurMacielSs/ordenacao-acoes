@@ -59,11 +59,11 @@
 }
 
 
-double Stock::calculateRet(int wParameter) {
+void Stock::calculateRet() {
     int pricesQuantity = prices.getSize();
     if (pricesQuantity < wParameter || wParameter < 2) {
         retValue = 0.0;
-        return retValue;
+        return;
     }
 
     int startIndex = pricesQuantity - wParameter;
@@ -71,15 +71,16 @@ double Stock::calculateRet(int wParameter) {
     double pWMinus1 = prices[pricesQuantity - 1];
     
     retValue = (p0 == 0.0) ? 0.0 : (pWMinus1 / p0) - 1.0;
-    return retValue;
+    //return retValue;
 }
 
 
-double Stock::calculateAvgret(int wParameter) {
+void Stock::calculateAvgret() {
     int pricesQuantity = prices.getSize();
     if (pricesQuantity < wParameter || wParameter < 2) {
         avgretValue = 0.0;
-        return avgretValue;
+
+        return;
     }
 
     double sumAvg = 0.0;
@@ -88,19 +89,20 @@ double Stock::calculateAvgret(int wParameter) {
     }
     
     avgretValue = sumAvg / (wParameter - 1);
-    return avgretValue;
+    //return avgretValue;
 }
 
 
-double Stock::calculateStab(int wParameter) {
+void Stock::calculateStab() {
     int pricesQuantity = prices.getSize();
     if (pricesQuantity < wParameter || wParameter < 2) {
         stabValue = 0.0;
-        return stabValue;
+        return;
     }
 
-    double currentAvg = calculateAvgret(wParameter); 
-    
+    calculateAvgret(); 
+    double currentAvg = avgretValue;
+
     double sumVol = 0.0;
     for(int i = 1; i < wParameter; i++) {
         double ri = calculateElementaryReturn(i);
@@ -110,14 +112,14 @@ double Stock::calculateStab(int wParameter) {
     
     double vol = std::sqrt(sumVol / (wParameter - 1));
     stabValue = 1.0 / (1.0 + vol);
-    return stabValue;
+    //return stabValue;
 }
 
-double Stock::calculateCons(int wParameter) {
+void Stock::calculateCons() {
     int pricesQuantity = prices.getSize();
     if (pricesQuantity < wParameter || wParameter < 2) {
         consValue = 0.0;
-        return consValue;
+        return;
     }
 
     double countCons = 0.0;
@@ -129,7 +131,7 @@ double Stock::calculateCons(int wParameter) {
     }
     
     consValue = countCons / (wParameter - 1);
-    return consValue;
+    //return consValue;
 }
    
     double Stock::getRetValue() const { 
@@ -156,4 +158,7 @@ double Stock::getScore() const {
      return pontuation; 
     }
 
+void Stock::setPontuation(double newPontuation){
+    pontuation=newPontuation;
+}
 

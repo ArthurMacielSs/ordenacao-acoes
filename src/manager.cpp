@@ -71,6 +71,22 @@ void Manager::createStock(int id){
    stockManager.printMetricsRestriction();
  }
 
+ void Manager::startConsult(int consultId, int clientId, int stockQuantity){
+   stockManager.restartPontuation();
+
+
+ }
+
+  void Manager::processMetricRanking(MetricType type, double weight){
+   stockManager.processMetricRanking(type,weight);
+
+  }
+
+  void Manager::processPontuationRanking(){
+   stockManager.sortStocksBy(FINAL_SCORE);
+
+  }
+
 
 
 

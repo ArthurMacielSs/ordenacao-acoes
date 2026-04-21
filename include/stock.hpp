@@ -41,11 +41,12 @@ private:
     double getScore() const;
     
     double calculateElementaryReturn(int i);
-    double calculateRet(int w);
-    double calculateAvgret(int w);
-    double calculateStab(int w);
-    double calculateCons(int w);
+    void calculateRet();
+    void calculateAvgret();
+    void calculateStab();
+    void calculateCons();
 
+    void setPontuation(double newPontuation);
     
 
     void printPrices();

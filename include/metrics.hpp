@@ -12,13 +12,18 @@ private:
    int wParameter;
    int retAllow, avgretAllow, stabAllow,  consAllow;
 
-  void sortStocksBy(MetricType type);
+   
+
+    double getMetricValue(const Stock& s, MetricType type);
+    void merge(int left, int mid, int right, MetricType type);
+    void mergeSort(int left, int right, MetricType type);
 
 public:   
     Metric();
   
     ~Metric();
-
+    void sortStocksBy(MetricType type);
+    
     void setMetricsRestriction(int ret, int avgret, int stab, int cons );
 
     void addStock(int id);
@@ -40,6 +45,8 @@ public:
 
    
     void processMetricRanking(MetricType type, double weight);  
+
+    void restartPontuation();
 
     void quickSort(int left, int right, MetricType type);
 

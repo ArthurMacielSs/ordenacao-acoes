@@ -11,6 +11,7 @@
 
     void Metric::addStock(int id){
         Stock newStock(id);
+        newStock.setWparameter(this->wParameter); 
         stocks.pushBack(newStock);
 
     }
@@ -23,6 +24,7 @@
     }
 
     void Metric::setWparameter(int wParameter){
+        this->wParameter = wParameter;
         for(int i=0; i < stocks.getSize(); i++){
         stocks[i].setWparameter(wParameter);
     }
@@ -37,8 +39,6 @@
             std::cout<<'\n';
     }
 }
-
-
 
     void Metric::setMetricsRestriction(int ret, int avgret, int stab, int cons ){
         retAllow = ret;
@@ -68,17 +68,133 @@
         std::cout<< "cons " << getCons();
     }
 
-    int calculateElementaryReturn(int i);
+   void Metric::restartPontuation(){
+    for (int i=0; i<stocks.getSize(); i++){
+        stocks[i].setPontuation(0.0);
+    }
+   }
 
-    void calculateRet();
+    void Metric::processMetricRanking(MetricType type, double weight){
+   
+    if (type == METRIC_RET && retAllow ==1) {
+        for(int i=0; i < stocks.getSize(); i++){
+            stocks[i].calculateRet();
+          }
+        sortStocksBy(METRIC_RET);
+    } 
+    else if (type == METRIC_AVGRET && avgretAllow==1) {
+        for(int i=0; i < stocks.getSize(); i++){
+            stocks[i].calculateAvgret();
+          }
+        sortStocksBy(METRIC_AVGRET);
+    } 
+    else if (type == METRIC_STAB && stabAllow ==1) {
+        for(int i=0; i < stocks.getSize(); i++){
+            stocks[i].calculateStab();
+          }
+       sortStocksBy(METRIC_STAB);
+    } 
+    else if (type == METRIC_CONS && consAllow==1) {
+        for(int i=0; i < stocks.getSize(); i++){
+            stocks[i].calculateCons();
+          }
+        sortStocksBy(METRIC_CONS);
+    }
+    else {
+        return;
+    }
 
-    void calculateAvgret();
+    for(int i=0; i < stocks.getSize(); i++){
+        double earnedPoints = (stocks.getSize() - i) * weight;
+        stocks[i].addScore(earnedPoints);
+          }
 
-    void calculateStab();
+    }
+    
 
-    void calculateCons();
+double Metric::getMetricValue(const Stock& s, MetricType type) {
+    if (type == METRIC_RET){
+        return s.getRetValue();
+    } 
+    if (type == METRIC_AVGRET){
+        return s.getAvgretValue();
+    }
+    if (type == METRIC_STAB){
+     return s.getStabValue();
+    }
+    if (type == METRIC_CONS){
+        return s.getConsValue();
+    }
+    if (type == FINAL_SCORE){
+    return s.getScore();
+    }
+    return 0.0;
+}
 
-    void createConsult(); //re ordened the stocks array
+
+
+void Metric::merge(int left, int mid, int right, MetricType type) {
+    int n1 = mid - left + 1;
+    int n2 = right - mid;
+
+
+    Stock* L = new Stock[n1];
+    Stock* R = new Stock[n2];
+
+    for (int i = 0; i < n1; i++) L[i] = stocks[left + i];
+    for (int j = 0; j < n2; j++) R[j] = stocks[mid + 1 + j];
+
+    int i = 0, j = 0, k = left; 
+
+    while (i < n1 && j < n2) {
+        double valL = getMetricValue(L[i], type);
+        double valR = getMetricValue(R[j], type);
+
+        bool chooseLeft = false;
+
+    
+        if (valL > valR) {
+            chooseLeft = true;
+        } else if (valL == valR) {
+          
+            if (L[i].getIdentifier() < R[j].getIdentifier()) {
+                chooseLeft = true;
+            }
+        }
+
+        if (chooseLeft) {
+            stocks[k] = L[i];
+            i++;
+        } else {
+            stocks[k] = R[j];
+            j++;
+        }
+        k++;
+    }
+
+    while (i < n1) { stocks[k] = L[i]; i++; k++; }
+    while (j < n2) { stocks[k] = R[j]; j++; k++; }
+
+    
+    delete[] L;
+    delete[] R;
+}
+
+
+void Metric::mergeSort(int left, int right, MetricType type) {
+    if (left >= right) return; 
+    int mid = left + (right - left) / 2;
+    mergeSort(left, mid, type);
+    mergeSort(mid + 1, right, type);
+    merge(left, mid, right, type);
+}
+
+void Metric::sortStocksBy(MetricType type) {
+    if (stocks.getSize() > 1) {
+        mergeSort(0, stocks.getSize() - 1, type);
+    }
+}
+    //re ordened the stocks array
     /*const Stock* getStockById(int stockId) const {
         for (int i = 0; i < stocks.getSize(); i++) {
             if (stocks[i].getIdentifier() == stockId) {

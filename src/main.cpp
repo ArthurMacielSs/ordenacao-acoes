@@ -84,6 +84,39 @@ int main() {
         }
 
          else if(command == 'Q'){
+            manager.printAllStocks();
+
+            int consultId, clientId, stockQuantity, metricsQuantity;            
+            
+            SeparetedLineIterator >> consultId >> clientId >> stockQuantity >> metricsQuantity;
+
+            manager.startConsult(consultId, clientId, stockQuantity);
+
+            
+            for (int i = 0; i < metricsQuantity; i++) {
+                std::string metricName;
+                double weight;
+                
+                SeparetedLineIterator >> metricName >> weight;
+
+                // 3. Processa esse par na hora
+                if (metricName == "RET") {
+                      manager.processMetricRanking(METRIC_RET, weight);
+                } 
+                else if (metricName == "AVGRET") {
+                        manager.processMetricRanking(METRIC_AVGRET, weight);
+                }
+                else if (metricName == "STAB") {
+                        manager.processMetricRanking(METRIC_STAB, weight);
+                }
+                else if (metricName == "CONS") {
+                        manager.processMetricRanking(METRIC_CONS, weight);
+                }
+            }
+            manager.processPontuationRanking();
+            // 4. Após ler todas as métricas exigidas, manda o Manager cruzar com a carteira do cliente
+            // manager.finishConsultAndPrint();
+
             //zera td
             //faz o sort da primeira (soma pontuação)
             //faz o sort da segunda (soma pontuação)
@@ -100,7 +133,7 @@ int main() {
         //std::cout << "\n";
     }
         //manager.printAllClients();
-        //manager.printAllStocks();
+        manager.printAllStocks();
         //manager.printPrices();
         //manager.printClientsStocks();
         //manager.printMetricsRestriction();

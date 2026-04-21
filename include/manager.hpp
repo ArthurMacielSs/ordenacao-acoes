@@ -5,6 +5,7 @@
 #include "metrics.hpp"
 #include "vector.hpp"
 
+
 class Manager {
 private: 
     MyVector<Client> clients;  //the clients id
@@ -33,15 +34,18 @@ public:
 
  void allowedMetrics(int ret, int avgret, int stab, int cons);
 
+ void startConsult(int consultId, int clientId, int stockQuantity);
 
+ void processMetricRanking(MetricType type, double weight);
 
+void processPontuationRanking();
  /*TEST METHODS*/
  void printAllClients();
  void printPrices();
  void printAllStocks();
  void printClientsStocks(); 
  void printMetricsRestriction();
- 
+
 };
 
 #endif
