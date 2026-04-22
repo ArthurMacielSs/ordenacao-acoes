@@ -80,6 +80,11 @@ public:
         return data[index];
     }
 
+    
+    const type& operator[](int index) const {
+        return data[index];
+    }
+
     int getSize() const {
         return size;
     }

@@ -1,11 +1,17 @@
 #include <iostream>
 #include <string>
 #include <sstream>
+//biblioteca para medir o tempo
+#include <chrono>
 
 #include "manager.hpp"
 
+bool instantEstrategy = false;
+
 int main()
 {
+
+    auto start = std::chrono::high_resolution_clock::now();
 
     Manager manager;
     int wParameter;
@@ -79,6 +85,13 @@ int main()
             SeparetedLineIterator >> stock;
             SeparetedLineIterator >> price;
             manager.setPrice(stock, price);
+
+            if (instantEstrategy){
+                manager.processMetricRanking(METRIC_RET, 1.0);
+                manager.processMetricRanking(METRIC_STAB, 1.0);
+                manager.processMetricRanking(METRIC_AVGRET, 1.0);
+                manager.processMetricRanking(METRIC_CONS, 1.0);
+            }
         }
 
         else if (command == 'B')
@@ -136,7 +149,7 @@ int main()
             manager.processPontuationRanking();
             manager.processClientRanking(clientId);
             manager.printResults(clientId, consultId, stockQuantity);
-            // std::cout << "\n";
+            std::cout << "\n";
         }
 
         else
@@ -151,5 +164,11 @@ int main()
     // manager.printPrices();
     // manager.printClientsStocks();
     // manager.printMetricsRestriction();
+
+    //Processamento de tempo 
+    auto end = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double> duration = end - start;
+    
+    std::cout << "Tempo Total de Execução: " << duration.count() << " segundos.\n";
     return 0;
 }

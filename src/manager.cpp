@@ -117,30 +117,32 @@ void Manager::processClientRanking(int clientID)
 
 void Manager::printResults(int clientId, int consultId, int stockQuantity)
 {
-    int walletSize = clients[clientId].getStocksCount();
+  int walletSize = clients[clientId].getStocksCount();
 
     if (walletSize == 0)
         return;
 
     int limit = (stockQuantity < walletSize) ? stockQuantity : walletSize;
 
+
     for (int i = 0; i < limit; i++)
     {
         int stockId = clients[clientId].getStockIdAtPosition(i);
         double score = stockManager.getStockScore(stockId);
 
-        std::cout << "R " << consultId << " M " << (i) << " "
+        std::cout << "R " << consultId << " M " << i << " "
                   << stockId << " "
                   << std::fixed << std::setprecision(2) << score << "\n";
     }
-    int startIndex = walletSize - limit;
 
-    for (int i = limit - 1; i >= 0; i--)
+    for (int i = 0; i < limit; i++)
     {
-        int stockId = clients[clientId].getStockIdAtPosition(startIndex + i);
+        int position = (walletSize - 1) - i; 
+        
+        int stockId = clients[clientId].getStockIdAtPosition(position);
         double score = stockManager.getStockScore(stockId);
 
-        std::cout << "R " << consultId << " P " << (i) << " "
+        std::cout << "R " << consultId << " P " << i << " "
                   << stockId << " "
                   << std::fixed << std::setprecision(2) << score << "\n";
     }
