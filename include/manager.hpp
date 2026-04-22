@@ -5,47 +5,52 @@
 #include "metrics.hpp"
 #include "vector.hpp"
 
-
-class Manager {
-private: 
-    MyVector<Client> clients;  //the clients id
-    Metric stockManager;   //Metrics (save the stocks and do the accounts)
-
+class Manager
+{
+private:
+    MyVector<Client> clients;
+    Metric stockManager;
 
 protected:
-
-
-public:   
+public:
     Manager();
 
- ~Manager();
+    ~Manager();
 
- void createClient(int id);
+    void createClient(int id);
 
- void createStock(int id);
+    void createStock(int id);
 
- void setWParameter(int wParameter);
+    void setWParameter(int wParameter);
 
- void setPrice (int stockId, double price);
+    void setPrice(int stockId, double price);
 
- void clientBuyStock(int clientId, int stockId);
+    void clientBuyStock(int clientId, int stockId);
 
- void clientSellStock(int clientId, int stockId);
+    void clientSellStock(int clientId, int stockId);
 
- void allowedMetrics(int ret, int avgret, int stab, int cons);
+    void allowedMetrics(int ret, int avgret, int stab, int cons);
 
- void startConsult(int consultId, int clientId, int stockQuantity);
+    void startConsult();
 
- void processMetricRanking(MetricType type, double weight);
+    void processMetricRanking(MetricType type, double weight);
 
-void processPontuationRanking();
- /*TEST METHODS*/
- void printAllClients();
- void printPrices();
- void printAllStocks();
- void printClientsStocks(); 
- void printMetricsRestriction();
+    void processPontuationRanking();
 
+    void processClientRanking(int clientID);
+
+    void printResults(int clientId, int consultId, int stockQuantity);
+
+    /*TEST METHODS*/
+    void printAllClients();
+
+    void printPrices();
+
+    void printAllStocks();
+
+    void printClientsStocks();
+
+    void printMetricsRestriction();
 };
 
 #endif

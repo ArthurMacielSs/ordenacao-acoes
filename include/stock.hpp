@@ -1,15 +1,15 @@
 #ifndef STOCK_HPP
 #define STOCK_HPP
 
-
 #include <string>
 #include "vector.hpp"
 
-class Stock {
-private: 
+class Stock
+{
+private:
     int stockIdentifier;
-    int wParameter;     
-    MyVector<double> prices; 
+    int wParameter;
+    MyVector<double> prices;
 
     double stabValue;
     double retValue;
@@ -19,16 +19,15 @@ private:
 
     void createPricesArray();
 
-    protected:
-    
-    public:   
+protected:
+public:
     Stock();
     Stock(int identifier);
     virtual ~Stock();
 
     void setWparameter(int wConst);
     int getIdentifier() const;
-    void setIdentifier(int identifier);    
+    void setIdentifier(int identifier);
     void addPrice(double newPrice);
 
     double getRetValue() const;
@@ -39,7 +38,7 @@ private:
     void addScore(double points);
     void resetScore();
     double getScore() const;
-    
+
     double calculateElementaryReturn(int i);
     void calculateRet();
     void calculateAvgret();
@@ -47,7 +46,6 @@ private:
     void calculateCons();
 
     void setPontuation(double newPontuation);
-    
 
     void printPrices();
 };

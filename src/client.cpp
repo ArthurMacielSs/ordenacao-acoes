@@ -1,45 +1,72 @@
 #include <iostream>
 #include "client.hpp"
 
- 
-    Client::Client(){
+Client::Client() {
 
-    };
+};
 
-    Client::Client(int identifier){
-        clientIdentifier = identifier;
-    }
+Client::Client(int identifier)
+{
+    clientIdentifier = identifier;
+}
 
-    Client::~Client(){
+Client::~Client()
+{
+}
 
-    }
+int Client::getIdentifier() const
+{
+    return clientIdentifier;
+}
 
-    int Client::getIdentifier() const{
-        return clientIdentifier;
-    }
+void Client::buyStocks(int stockIdentifier)
+{
+    clientStocks.pushBack(stockIdentifier);
+}
 
-    void Client::buyStocks(int stockIdentifier){
-        clientStocks.pushBack(stockIdentifier);
 
-    }  
-    void Client::sellStocks (int stockIdentifier){
-        for (int i=0; i<clientStocks.getSize(); i++){
-            if(clientStocks[i]==stockIdentifier){
-                clientStocks.removeAt(i);
-            }
-        }
-            
-    }
-
-    void Client::printStocks(){
-        for (int i=0; i<clientStocks.getSize(); i++){
-            std::cout<<clientStocks[i]<<" ";
+void Client::sellStocks(int stockIdentifier)
+{
+    for (int i = 0; i < clientStocks.getSize(); i++)
+    {
+        if (clientStocks[i] == stockIdentifier)
+        {
+            clientStocks.removeAt(i);
         }
     }
-    int* getStocks();
+}
 
-    void setIdentifier(int identifier);  
+bool Client::hasStock(int stockId) const
+{
+    for (int i = 0; i < clientStocks.getSize(); i++)
+    {
+        if (clientStocks[i] == stockId)
+        {
+            return true;
+        }
+    }
+    return false;
+}
 
-    void consultStocks(int acoes);
+void Client::updateWallet(const MyVector<int> &newSortedWallet)
+{
+    clientStocks = newSortedWallet;
+}
 
-    void orderStocks (Stock* ordenedStocks);
+int Client::getStocksCount() const
+{
+    return clientStocks.getSize();
+}
+
+int Client::getStockIdAtPosition(int index) const
+{
+    return clientStocks[index];
+}
+
+void Client::printStocks()
+{
+    for (int i = 0; i < clientStocks.getSize(); i++)
+    {
+        std::cout << clientStocks[i] << " ";
+    }
+}

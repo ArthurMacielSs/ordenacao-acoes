@@ -1,16 +1,17 @@
 #ifndef MYVECTOR_HPP
 #define MYVECTOR_HPP
 
-template <typename T>
+template <typename type>
 class MyVector {
 private:
-    T* data;         
+    type* data;         
     int capacity;    
     int size;        
     
+     //Se a capacidade estourar, dobra o vetor (de 10 em 10), garantindo que ele não fique mexendo toda hora mas que também não aloque muita memória atoa
     void resize() {
         capacity *= 2;                  
-        T* newData = new T[capacity];   
+        type* newData = new type[capacity];   
 
         for (int i = 0; i < size; i++) {
             newData[i] = data[i];
@@ -22,11 +23,10 @@ private:
     }
 
 public:
-//checkar se essa criação não pode dar problema 
     MyVector() {
         capacity = 10; 
         size = 0;
-        data = new T[capacity];
+        data = new type[capacity];
     }
 
 
@@ -34,17 +34,19 @@ public:
         delete[] data;
     }
 
+    //Esse construtor garante que a copia não vai copiar uma referẽncia para o outro vetor, evita o erro double free (quando dois vetores tentam destruir a mesma memória) 
     MyVector(const MyVector& other) {
         capacity = other.capacity;
         size = other.size;
         
-        data = new T[capacity]; 
+        data = new type[capacity]; 
         
         for (int i = 0; i < size; i++) {
             data[i] = other.data[i];
         }
     }
 
+    //Dá instruções para o operador de igualdade 
     MyVector& operator=(const MyVector& other) {
         if (this == &other) {
             return *this; 
@@ -55,7 +57,7 @@ public:
         capacity = other.capacity;
         size = other.size;
         
-        data = new T[capacity];
+        data = new type[capacity];
 
         for (int i = 0; i < size; i++) {
             data[i] = other.data[i]; 
@@ -64,7 +66,7 @@ public:
         return *this;
     }
 
-    void pushBack(const T& element) {
+    void pushBack(const type& element) {
         if (size == capacity) {
             resize(); 
         }
@@ -72,9 +74,9 @@ public:
         size++;
     }
 
-    // Operator overload to allow using brackets like a normal array: myVec[0]
-    T& operator[](int index) {
-        // You could add an 'if (index >= size)' check here to throw an error
+    // Define o operador [], para usar vetor[i] como qualquer array
+    type& operator[](int index) {
+        // Se os testes forem tentar quebrar o código coloque um  'if (index >= size)' para retornar erros
         return data[index];
     }
 
@@ -86,30 +88,22 @@ public:
         return capacity;
     }
     
-//clean the vector without deleting the memory
+    void removeAt(int index) {
+        if (index < 0 || index >= size) {
+            return; 
+        }
+
+        for (int i = index; i < size - 1; i++) {
+            data[i] = data[i + 1];
+        }
+        size--;
+    }
+
+    //função que foi implementada mas que não foi necessária no trabalho, pois em nenhum momento é necessário limpar o vetor 
     void clear() {
         size = 0; 
     }
 
-
-// Removes the element at the specified index and shifts the rest to the left
-    void removeAt(int index) {
-        // 1. Safety check: make sure the index actually exists
-        if (index < 0 || index >= size) {
-            return; // Invalid index, do nothing (or you could throw an error)
-        }
-
-        // 2. Shift all elements from the right of the index to the left
-        for (int i = index; i < size - 1; i++) {
-            data[i] = data[i + 1];
-        }
-
-        // 3. Decrease the size counter
-        // The last element is still in memory, but since 'size' is smaller,
-        // the vector pretends it doesn't exist anymore and will overwrite 
-        // it during the next pushBack().
-        size--;
-    }
 };
 
 #endif

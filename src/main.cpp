@@ -4,138 +4,152 @@
 
 #include "manager.hpp"
 
-int main() {
+int main()
+{
 
     Manager manager;
     int wParameter;
 
+    //função para desincronizar com o c e deixar o código mais eficiente
     std::ios_base::sync_with_stdio(false);
+    //tirando o /n do cin, pois a leitura será de arquivos
     std::cin.tie(NULL);
     std::string line;
 
-    while (std::getline(std::cin, line)) {
+    while (std::getline(std::cin, line))
+    {
 
-        if (line.empty()) continue; 
+        if (line.empty())
+            continue;
 
         std::stringstream SeparetedLineIterator(line);
         char command;
+        //vasculha todas as palavras da linha
         SeparetedLineIterator >> command;
 
-        if (command == 'M') {
+        if (command == 'M')
+        {
             SeparetedLineIterator >> wParameter;
             std::string metrics;
-            int ret=0, avgret=0, stab=0, cons=0;
-            //std::cout << wParameter;
+            int ret = 0, avgret = 0, stab = 0, cons = 0;
+            // std::cout << wParameter;
             while (SeparetedLineIterator >> metrics)
             {
-                if(metrics=="RET"){
-                    ret =1;
+                if (metrics == "RET")
+                {
+                    ret = 1;
                 }
-                else if(metrics =="AVGRET"){
-                    avgret =1;
+                else if (metrics == "AVGRET")
+                {
+                    avgret = 1;
                 }
-                 else if(metrics =="STAB"){
-                    stab =1;
+                else if (metrics == "STAB")
+                {
+                    stab = 1;
                 }
-                else if(metrics=="CONS"){
-                    cons =1;
+                else if (metrics == "CONS")
+                {
+                    cons = 1;
                 }
-
             }
             manager.setWParameter(wParameter);
-            manager.allowedMetrics(ret,avgret,stab,cons);
-        } 
+            manager.allowedMetrics(ret, avgret, stab, cons);
+        }
 
-        else if (command == 'U') {
+        else if (command == 'U')
+        {
             int userId;
             SeparetedLineIterator >> userId;
             manager.createClient(userId);
-            //std::cout << userId;  
+            // std::cout << userId;
         }
 
-        else if(command =='A'){
+        else if (command == 'A')
+        {
             int stockId;
             SeparetedLineIterator >> stockId;
             manager.createStock(stockId);
-            //std::cout << stockId;
+            // std::cout << stockId;
         }
 
-        else if(command == 'P'){
+        else if (command == 'P')
+        {
             int stock;
             double price;
             SeparetedLineIterator >> stock;
             SeparetedLineIterator >> price;
-            manager.setPrice(stock,price);
+            manager.setPrice(stock, price);
         }
 
-        else if(command== 'B'){
+        else if (command == 'B')
+        {
             int client, stock;
             SeparetedLineIterator >> client;
             SeparetedLineIterator >> stock;
             manager.clientBuyStock(client, stock);
         }
 
-        else if(command == 'V'){
+        else if (command == 'V')
+        {
             int client, stock;
             SeparetedLineIterator >> client;
             SeparetedLineIterator >> stock;
             manager.clientSellStock(client, stock);
-
         }
 
-         else if(command == 'Q'){
-            manager.printAllStocks();
+        else if (command == 'Q')
+        {
+            // manager.printClientsStocks();
+            // manager.printAllStocks();
 
-            int consultId, clientId, stockQuantity, metricsQuantity;            
-            
+            int consultId, clientId, stockQuantity, metricsQuantity;
+
             SeparetedLineIterator >> consultId >> clientId >> stockQuantity >> metricsQuantity;
 
-            manager.startConsult(consultId, clientId, stockQuantity);
+            //zera os campos de pontuação de todas as ações para não influenciar na ordenação final
+            manager.startConsult();
 
-            
-            for (int i = 0; i < metricsQuantity; i++) {
+            for (int i = 0; i < metricsQuantity; i++)
+            {
                 std::string metricName;
                 double weight;
-                
+
                 SeparetedLineIterator >> metricName >> weight;
 
-                // 3. Processa esse par na hora
-                if (metricName == "RET") {
-                      manager.processMetricRanking(METRIC_RET, weight);
-                } 
-                else if (metricName == "AVGRET") {
-                        manager.processMetricRanking(METRIC_AVGRET, weight);
+                if (metricName == "RET")
+                {
+                    manager.processMetricRanking(METRIC_RET, weight);
                 }
-                else if (metricName == "STAB") {
-                        manager.processMetricRanking(METRIC_STAB, weight);
+                else if (metricName == "AVGRET")
+                {
+                    manager.processMetricRanking(METRIC_AVGRET, weight);
                 }
-                else if (metricName == "CONS") {
-                        manager.processMetricRanking(METRIC_CONS, weight);
+                else if (metricName == "STAB")
+                {
+                    manager.processMetricRanking(METRIC_STAB, weight);
+                }
+                else if (metricName == "CONS")
+                {
+                    manager.processMetricRanking(METRIC_CONS, weight);
                 }
             }
             manager.processPontuationRanking();
-            // 4. Após ler todas as métricas exigidas, manda o Manager cruzar com a carteira do cliente
-            // manager.finishConsultAndPrint();
-
-            //zera td
-            //faz o sort da primeira (soma pontuação)
-            //faz o sort da segunda (soma pontuação)
-            //faz o sort de todas (gera pontuação final )
-            
+            manager.processClientRanking(clientId);
+            manager.printResults(clientId, consultId, stockQuantity);
+            // std::cout << "\n";
         }
 
-        else {
-           // std::cout << "Unknown command letter: " << command << "\n";
+        else
+        {
+             std::cout << "Unknown command letter: " << command << "\n";
         }
-       
-       
-        //std::cout << line << "\n"; 
-        //std::cout << "\n";
+  
     }
-        //manager.printAllClients();
-        manager.printAllStocks();
-        //manager.printPrices();
-        //manager.printClientsStocks();
-        //manager.printMetricsRestriction();
+    //funções que usei para teste incremental
+    // manager.printAllClients();
+    // manager.printAllStocks();
+    // manager.printPrices();
+    // manager.printClientsStocks();
+    // manager.printMetricsRestriction();
     return 0;
 }

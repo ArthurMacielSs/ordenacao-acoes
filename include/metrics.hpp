@@ -5,26 +5,32 @@
 #include "vector.hpp"
 #include <string>
 
-enum MetricType { METRIC_RET, METRIC_AVGRET, METRIC_STAB, METRIC_CONS, FINAL_SCORE };
-class Metric {
-private: 
-   MyVector<Stock> stocks; //store the identifier off the stocks (all stocks in the program )
-   int wParameter;
-   int retAllow, avgretAllow, stabAllow,  consAllow;
+enum MetricType
+{
+    METRIC_RET,
+    METRIC_AVGRET,
+    METRIC_STAB,
+    METRIC_CONS,
+    FINAL_SCORE
+};
+class Metric
+{
+private:
+    MyVector<Stock> stocks; // store the identifier off the stocks (all stocks in the program )
+    int wParameter;
+    int retAllow, avgretAllow, stabAllow, consAllow;
 
-   
-
-    double getMetricValue(const Stock& s, MetricType type);
+    double getMetricValue(const Stock &stock, MetricType type);
     void merge(int left, int mid, int right, MetricType type);
     void mergeSort(int left, int right, MetricType type);
 
-public:   
+public:
     Metric();
-  
+
     ~Metric();
     void sortStocksBy(MetricType type);
-    
-    void setMetricsRestriction(int ret, int avgret, int stab, int cons );
+
+    void setMetricsRestriction(int ret, int avgret, int stab, int cons);
 
     void addStock(int id);
 
@@ -38,31 +44,21 @@ public:
     int getAvgret();
     int getStab();
     int getCons();
-    
 
-
-    
-
-   
-    void processMetricRanking(MetricType type, double weight);  
+    void processMetricRanking(MetricType type, double weight);
 
     void restartPontuation();
 
     void quickSort(int left, int right, MetricType type);
 
-    void calculateRet();
+    int getStocksCount() const;
 
-    void calculateAvgret();
+    int getStockIdAt(int index) const;
 
-    void calculateStab();
-
-    void calculateCons();
-
-    void createConsult(); //re ordened the stocks array
-
+    double getStockScore(int id) const;
 
     /*TEST METHODS*/
-    void printPrices(); 
+    void printPrices();
     void printStocks();
     void printMetricsRestriction();
 };

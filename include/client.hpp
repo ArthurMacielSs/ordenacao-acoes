@@ -5,13 +5,14 @@
 #include "vector.hpp"
 #include <string>
 
-class Client {
-private: 
+class Client
+{
+private:
     int clientIdentifier;
-    int stockIdentifier;  
-    MyVector <int> clientStocks;   
+    int stockIdentifier;
+    MyVector<int> clientStocks;
 
-public:   
+public:
     Client();
 
     Client(int identifier);
@@ -20,19 +21,19 @@ public:
 
     int getIdentifier() const;
 
-    int* getStocks();
+    void buyStocks(int buyedStockId);
 
-    void setIdentifier(int identifier);  
+    void sellStocks(int stockIdentifier);
 
-    void buyStocks(int buyedStockId); 
+    bool hasStock(int stockId) const;
 
-    void sellStocks (int stockIdentifier);
-
-    void consultStocks(int acoes);
-
-    void orderStocks (Stock* ordenedStocks);
+    void updateWallet(const MyVector<int> &newSortedWallet);
 
     void printStocks();
+
+    int getStocksCount() const;
+
+    int getStockIdAtPosition(int index) const;
 };
 
 #endif
