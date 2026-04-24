@@ -170,7 +170,7 @@ int main()
             manager.processPontuationRanking();
             manager.processClientRanking(clientId);
             manager.printResults(clientId, consultId, stockQuantity);
-            std::cout << "\n";
+            //std::cout << "\n";
         }
 
         else
@@ -190,7 +190,7 @@ int main()
     auto end = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double> duration = end - start;
     
-    std::cout << std::fixed << std::setprecision(6);
-    std::cout << "Tempo Total de Execução: " << duration.count() << " segundos.\n";
+    //std::cout << std::fixed << std::setprecision(6);
+    //std::cout << "Tempo Total de Execução: " << duration.count() << " segundos.\n";
     return 0;
 }
