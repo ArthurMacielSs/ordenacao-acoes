@@ -51,6 +51,9 @@ public:
     void printClientsStocks();
 
     void printMetricsRestriction();
+
+    /* ANALISIS METHODS*/
+    void aplicaPeso(MetricType type, double weight);
 };
 
 #endif

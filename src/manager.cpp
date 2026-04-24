@@ -147,3 +147,9 @@ void Manager::printResults(int clientId, int consultId, int stockQuantity)
                   << std::fixed << std::setprecision(2) << score << "\n";
     }
 }
+
+
+/*TEST METHODS*/
+void Manager::aplicaPeso(MetricType type, double weight) {
+    stockManager.aplicaPeso(type, weight);
+}

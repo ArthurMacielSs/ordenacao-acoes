@@ -61,6 +61,9 @@ public:
     void printPrices();
     void printStocks();
     void printMetricsRestriction();
+
+    /*Algorithym analisis method*/
+    void aplicaPeso(MetricType type, double weight);
 };
 
 #endif

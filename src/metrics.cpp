@@ -264,3 +264,17 @@ double Metric::getStockScore(int id) const
     }
     return 0.0;
 }
+
+/* TEST METHODS*/
+// Em Metric.cpp
+void Metric::aplicaPeso(MetricType type, double weight) {
+    int n = stocks.getSize();
+    // Laço puro de O(N) para simular o gasto de CPU da aplicação do peso
+    for (int i = 0; i < n; i++) {
+        // Fazemos uma matemática O(1) qualquer para o processador "trabalhar"
+        double mathSimulation = getMetricValue(stocks[i], type) * weight;
+        stocks[i].addScore(mathSimulation); 
+    }
+}
+
+

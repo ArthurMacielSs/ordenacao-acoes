@@ -3,10 +3,12 @@
 #include <sstream>
 //biblioteca para medir o tempo
 #include <chrono>
+#include <iomanip> // Adicionado para forçar a precisão das casas decimais no tempo
 
 #include "manager.hpp"
 
-bool instantEstrategy = false;
+// Troque para true quando for gerar os dados da Estratégia Imediata
+bool instantEstrategy = false; 
 
 int main()
 {
@@ -86,11 +88,14 @@ int main()
             SeparetedLineIterator >> price;
             manager.setPrice(stock, price);
 
+            // Se for imediata, processa a pontuação a cada nova precificação
             if (instantEstrategy){
+                manager.startConsult(); 
                 manager.processMetricRanking(METRIC_RET, 1.0);
                 manager.processMetricRanking(METRIC_STAB, 1.0);
                 manager.processMetricRanking(METRIC_AVGRET, 1.0);
                 manager.processMetricRanking(METRIC_CONS, 1.0);
+                manager.processPontuationRanking();
             }
         }
 
@@ -131,19 +136,35 @@ int main()
 
                 if (metricName == "RET")
                 {
-                    manager.processMetricRanking(METRIC_RET, weight);
+                    if (instantEstrategy) {
+                        manager.aplicaPeso(METRIC_RET, weight); // Simulação O(N)
+                    } else {
+                        manager.processMetricRanking(METRIC_RET, weight); // Custo real O(N log N)
+                    }
                 }
                 else if (metricName == "AVGRET")
                 {
-                    manager.processMetricRanking(METRIC_AVGRET, weight);
+                    if (instantEstrategy) {
+                        manager.aplicaPeso(METRIC_AVGRET, weight);
+                    } else {
+                        manager.processMetricRanking(METRIC_AVGRET, weight);
+                    }
                 }
                 else if (metricName == "STAB")
                 {
-                    manager.processMetricRanking(METRIC_STAB, weight);
+                    if (instantEstrategy) {
+                        manager.aplicaPeso(METRIC_STAB, weight);
+                    } else {
+                        manager.processMetricRanking(METRIC_STAB, weight);
+                    }
                 }
                 else if (metricName == "CONS")
                 {
-                    manager.processMetricRanking(METRIC_CONS, weight);
+                    if (instantEstrategy) {
+                        manager.aplicaPeso(METRIC_CONS, weight);
+                    } else {
+                        manager.processMetricRanking(METRIC_CONS, weight);
+                    }
                 }
             }
             manager.processPontuationRanking();
@@ -165,10 +186,11 @@ int main()
     // manager.printClientsStocks();
     // manager.printMetricsRestriction();
 
-    //Processamento de tempo 
+    //Processamento de tempo com setprecision
     auto end = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double> duration = end - start;
     
+    std::cout << std::fixed << std::setprecision(6);
     std::cout << "Tempo Total de Execução: " << duration.count() << " segundos.\n";
     return 0;
 }
