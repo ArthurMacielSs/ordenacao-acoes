@@ -18,7 +18,8 @@ void Metric::addStock(int id)
 
 void Metric::printStocks()
 {
-    for (int i = 0; i < stocks.getSize(); i++)
+    int size = stocks.getSize();
+    for (int i = 0; i < size; i++)
     {
         std::cout << stocks[i].getIdentifier() << " ";
     }
@@ -28,19 +29,29 @@ void Metric::printStocks()
 void Metric::setWparameter(int wParameter)
 {
     this->wParameter = wParameter;
-    for (int i = 0; i < stocks.getSize(); i++)
+    int size = stocks.getSize();
+    for (int i = 0; i < size; i++)
     {
         stocks[i].setWparameter(wParameter);
     }
 }
 void Metric::setStockPrice(int stockId, double price)
 {
-    stocks[stockId].addPrice(price);
+    int size = stocks.getSize();
+    for (int i = 0; i < size; i++)
+    {
+        if (stocks[i].getIdentifier() == stockId)
+        {
+            stocks[i].addPrice(price);
+            return; 
+        }
+    }
 }
 
 void Metric::printPrices()
 {
-    for (int i = 0; i < stocks.getSize(); i++)
+    int size = stocks.getSize();
+    for (int i = 0; i < size; i++)
     {
         stocks[i].printPrices();
         std::cout << '\n';
@@ -82,7 +93,8 @@ void Metric::printMetricsRestriction()
 
 void Metric::restartPontuation()
 {
-    for (int i = 0; i < stocks.getSize(); i++)
+    int size = stocks.getSize();
+    for (int i = 0; i < size; i++)
     {
         stocks[i].setPontuation(0.0);
     }
@@ -93,7 +105,8 @@ void Metric::processMetricRanking(MetricType type, double weight)
 
     if (type == METRIC_RET && retAllow == 1)
     {
-        for (int i = 0; i < stocks.getSize(); i++)
+        int size = stocks.getSize();
+        for (int i = 0; i < size; i++)
         {
             stocks[i].calculateRet();
         }
@@ -101,7 +114,8 @@ void Metric::processMetricRanking(MetricType type, double weight)
     }
     else if (type == METRIC_AVGRET && avgretAllow == 1)
     {
-        for (int i = 0; i < stocks.getSize(); i++)
+        int size = stocks.getSize();
+        for (int i = 0; i < size; i++)
         {
             stocks[i].calculateAvgret();
         }
@@ -109,7 +123,8 @@ void Metric::processMetricRanking(MetricType type, double weight)
     }
     else if (type == METRIC_STAB && stabAllow == 1)
     {
-        for (int i = 0; i < stocks.getSize(); i++)
+        int size = stocks.getSize();
+        for (int i = 0; i < size; i++)
         {
             stocks[i].calculateStab();
         }
@@ -117,7 +132,8 @@ void Metric::processMetricRanking(MetricType type, double weight)
     }
     else if (type == METRIC_CONS && consAllow == 1)
     {
-        for (int i = 0; i < stocks.getSize(); i++)
+        int size = stocks.getSize();
+        for (int i = 0; i < size; i++)
         {
             stocks[i].calculateCons();
         }
@@ -255,7 +271,8 @@ int Metric::getStockIdAt(int index) const
 
 double Metric::getStockScore(int id) const
 {
-    for (int i = 0; i < stocks.getSize(); i++)
+    int size = stocks.getSize();
+    for (int i = 0; i < size; i++)
     {
         if (stocks[i].getIdentifier() == id)
         {
@@ -268,9 +285,9 @@ double Metric::getStockScore(int id) const
 /* TEST METHODS*/
 // Em Metric.cpp
 void Metric::aplicaPeso(MetricType type, double weight) {
-    int n = stocks.getSize();
+    int size = stocks.getSize();
     // Laço puro de O(N) para simular o gasto de CPU da aplicação do peso
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < size; i++) {
         // Fazemos uma matemática O(1) qualquer para o processador "trabalhar"
         double mathSimulation = getMetricValue(stocks[i], type) * weight;
         stocks[i].addScore(mathSimulation); 

@@ -177,7 +177,8 @@ void Stock::setPontuation(double newPontuation)
 void Stock::printPrices()
 {
     std::cout << "ação " << stockIdentifier << " ";
-    for (int i = 0; i < prices.getSize(); i++)
+    int size = prices.getSize();
+    for (int i = 0; i < size; i++)
     {
         std::cout << prices[i] << " ";
     }

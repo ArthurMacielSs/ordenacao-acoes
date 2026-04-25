@@ -27,7 +27,8 @@ void Client::buyStocks(int stockIdentifier)
 
 void Client::sellStocks(int stockIdentifier)
 {
-    for (int i = 0; i < clientStocks.getSize(); i++)
+    int size =clientStocks.getSize();
+    for (int i = 0; i < size; i++)
     {
         if (clientStocks[i] == stockIdentifier)
         {
@@ -37,8 +38,9 @@ void Client::sellStocks(int stockIdentifier)
 }
 
 bool Client::hasStock(int stockId) const
-{
-    for (int i = 0; i < clientStocks.getSize(); i++)
+{   
+    int size =clientStocks.getSize();
+    for (int i = 0; i < size; i++)
     {
         if (clientStocks[i] == stockId)
         {
@@ -65,7 +67,8 @@ int Client::getStockIdAtPosition(int index) const
 
 void Client::printStocks()
 {
-    for (int i = 0; i < clientStocks.getSize(); i++)
+    int size =clientStocks.getSize();
+    for (int i = 0; i < size; i++)
     {
         std::cout << clientStocks[i] << " ";
     }

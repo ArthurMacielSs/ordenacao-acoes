@@ -1,7 +1,7 @@
 import random
 
 
-NUM_ACOES = 1000      # 'N' do PDF
+NUM_ACOES = 10      # 'N' do PDF
 NUM_CLIENTES = 50     # 'u' do PDF
 TAMANHO_CARTEIRA = 10 # Ações por cliente
 NUM_COTACAO = 5000    # Quantidade de 'P' (Preços)
@@ -46,7 +46,7 @@ def gerar_teste():
             n_retorno = 5 # Pega as 5 melhores e piores
             print(f"Q {i} {cliente} {n_retorno} 2 RET 2 STAB 1")
 
-#python gerador.py > teste1.txt
+#python gerador.py > cenario1.txt
 
 if __name__ == "__main__":
     gerar_teste()

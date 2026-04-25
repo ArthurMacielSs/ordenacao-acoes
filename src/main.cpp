@@ -7,12 +7,12 @@
 
 #include "manager.hpp"
 
-// Troque para true quando for gerar os dados da Estratégia Imediata
-bool instantEstrategy = false; 
+
 
 int main()
 {
-
+    // Troque para true quando for gerar os dados da Estratégia Imediata
+    bool instantEstrategy = false; 
     auto start = std::chrono::high_resolution_clock::now();
 
     Manager manager;
@@ -190,7 +190,7 @@ int main()
     auto end = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double> duration = end - start;
     
-    //std::cout << std::fixed << std::setprecision(6);
-    //std::cout << "Tempo Total de Execução: " << duration.count() << " segundos.\n";
+    std::cout << std::fixed << std::setprecision(6);
+    std::cout << "Tempo Total de Execução: " << duration.count() << " segundos.\n";
     return 0;
 }

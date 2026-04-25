@@ -22,8 +22,9 @@ void Manager::createStock(int id)
 }
 
 void Manager::printAllClients()
-{
-    for (int i = 0; i < clients.getSize(); i++)
+{   
+    int size =clients.getSize();
+    for (int i = 0; i < size; i++)
     {
         std::cout << clients[i].getIdentifier() << " ";
     }
@@ -51,18 +52,36 @@ void Manager::printPrices()
 }
 
 void Manager::clientBuyStock(int clientId, int stockId)
-{
-    clients[clientId].buyStocks(stockId);
+{   
+   int size = clients.getSize();
+   for (int i = 0; i < size; i++)
+    {
+        if (clients[i].getIdentifier() == clientId)
+        {
+            clients[i].buyStocks(stockId);
+            return;
+        }
+    }
 }
 
 void Manager::clientSellStock(int clientId, int stockId)
 {
-    clients[clientId].sellStocks(stockId);
+    int size = clients.getSize();
+    for (int i = 0; i < size; i++)
+    {
+        if (clients[i].getIdentifier() == clientId)
+        {
+            clients[i].sellStocks(stockId);
+            return;
+        }
+    }
 }
+
 
 void Manager::printClientsStocks()
 {
-    for (int i = 0; i < clients.getSize(); i++)
+    int size =clients.getSize();
+    for (int i = 0; i < size; i++)
     {
         std::cout << "client" << clients[i].getIdentifier() << " ";
         clients[i].printStocks();
@@ -97,37 +116,64 @@ void Manager::processPontuationRanking()
 
 void Manager::processClientRanking(int clientID)
 {
-    MyVector<int> sortedClientWallet;
 
+    int clientIndex = -1;
+    int size = clients.getSize();
+    for (int i = 0; i < size; i++)
+    {
+        if (clients[i].getIdentifier() == clientID)
+        {
+            clientIndex = i;
+            break;
+        }
+    }
+    
+    if (clientIndex == -1) return;
+
+    MyVector<int> sortedClientWallet;
     int totalGlobalStocks = stockManager.getStocksCount();
 
     for (int i = 0; i < totalGlobalStocks; i++)
     {
-
         int currentGlobalStockId = stockManager.getStockIdAt(i);
-
-        // as melhores ações do cliente vão entrar no "balde" primeiro 
-        if (clients[clientID].hasStock(currentGlobalStockId))
+        
+        // Usa o clientIndex em vez do clientID
+        if (clients[clientIndex].hasStock(currentGlobalStockId))
         {
             sortedClientWallet.pushBack(currentGlobalStockId);
         }
     }
-    clients[clientID].updateWallet(sortedClientWallet);
+    clients[clientIndex].updateWallet(sortedClientWallet);
 }
 
 void Manager::printResults(int clientId, int consultId, int stockQuantity)
 {
-  int walletSize = clients[clientId].getStocksCount();
+  
+
+    int clientIndex = -1;
+    int size = clients.getSize();
+    for (int i = 0; i < size; i++)
+    {
+        if (clients[i].getIdentifier() == clientId)
+        {
+            clientIndex = i;
+            break;
+        }
+    }
+    
+    if (clientIndex == -1) return;
+
+   
+    int walletSize = clients[clientIndex].getStocksCount();
 
     if (walletSize == 0)
         return;
 
     int limit = (stockQuantity < walletSize) ? stockQuantity : walletSize;
 
-
     for (int i = 0; i < limit; i++)
     {
-        int stockId = clients[clientId].getStockIdAtPosition(i);
+        int stockId = clients[clientIndex].getStockIdAtPosition(i);
         double score = stockManager.getStockScore(stockId);
 
         std::cout << "R " << consultId << " M " << i << " "
@@ -139,7 +185,7 @@ void Manager::printResults(int clientId, int consultId, int stockQuantity)
     {
         int position = (walletSize - 1) - i; 
         
-        int stockId = clients[clientId].getStockIdAtPosition(position);
+        int stockId = clients[clientIndex].getStockIdAtPosition(position);
         double score = stockManager.getStockScore(stockId);
 
         std::cout << "R " << consultId << " P " << i << " "
