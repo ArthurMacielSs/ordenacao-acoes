@@ -194,8 +194,13 @@ void Manager::printResults(int clientId, int consultId, int stockQuantity)
     }
 }
 
-
 /*TEST METHODS*/
-void Manager::aplicaPeso(MetricType type, double weight) {
-    stockManager.aplicaPeso(type, weight);
+void Manager::updateImmediateOrders()
+{
+    stockManager.updateImmediateSortedOrders();
+}
+
+void Manager::applyWeightFromPreSorted(MetricType type, double weight)
+{
+    stockManager.applyWeightFromPreSorted(type, weight);
 }

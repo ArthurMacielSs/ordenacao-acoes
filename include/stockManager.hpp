@@ -1,5 +1,5 @@
-#ifndef METRICS_HPP
-#define METRICS_HPP
+#ifndef STOCKMANAGER_HPP
+#define STOCKMANAGER_HPP
 
 #include "stock.hpp"
 #include "vector.hpp"
@@ -13,21 +13,27 @@ enum MetricType
     METRIC_CONS,
     FINAL_SCORE
 };
-class Metric
+class StockManager
 {
 private:
-    MyVector<Stock> stocks; // store the identifier off the stocks (all stocks in the program )
+    MyVector<Stock> stocks;
     int wParameter;
     int retAllow, avgretAllow, stabAllow, consAllow;
+
+    // Vetores auxiliares, para serem usados na estratégia imediata
+    MyVector<int> sortedIdsByRet;
+    MyVector<int> sortedIdsByAvgret;
+    MyVector<int> sortedIdsByStab;
+    MyVector<int> sortedIdsByCons;
 
     double getMetricValue(const Stock &stock, MetricType type);
     void merge(int left, int mid, int right, MetricType type);
     void mergeSort(int left, int right, MetricType type);
 
 public:
-    Metric();
+    StockManager();
 
-    ~Metric();
+    StockManager();
     void sortStocksBy(MetricType type);
 
     void setMetricsRestriction(int ret, int avgret, int stab, int cons);
@@ -62,8 +68,9 @@ public:
     void printStocks();
     void printMetricsRestriction();
 
-    /*Algorithym analisis method*/
-    void aplicaPeso(MetricType type, double weight);
+    /*MÉTODOS PARA COTAÇÃO INSTANTÂNEA*/
+    void updateImmediateSortedOrders();
+    void applyWeightFromPreSorted(MetricType type, double weight);
 };
 
 #endif

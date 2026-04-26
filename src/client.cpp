@@ -33,6 +33,7 @@ void Client::sellStocks(int stockIdentifier)
         if (clientStocks[i] == stockIdentifier)
         {
             clientStocks.removeAt(i);
+            break;
         }
     }
 }

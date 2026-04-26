@@ -282,15 +282,97 @@ double Metric::getStockScore(int id) const
     return 0.0;
 }
 
-/* TEST METHODS*/
-// Em Metric.cpp
-void Metric::aplicaPeso(MetricType type, double weight) {
+//AAAAAAAAAAAAAAAAAAAAAAAAAAA
+void Metric::updateImmediateSortedOrders()
+{
     int size = stocks.getSize();
-    // Laço puro de O(N) para simular o gasto de CPU da aplicação do peso
-    for (int i = 0; i < size; i++) {
-        // Fazemos uma matemática O(1) qualquer para o processador "trabalhar"
-        double mathSimulation = getMetricValue(stocks[i], type) * weight;
-        stocks[i].addScore(mathSimulation); 
+
+    // Recalcula todas as métricas habilitadas para cada ação
+    for (int i = 0; i < size; i++)
+    {
+        if (retAllow){
+            stocks[i].calculateRet();
+        }   
+        if (avgretAllow){
+         stocks[i].calculateAvgret();
+        }
+        if (stabAllow){ 
+            stocks[i].calculateStab();
+        }
+        if (consAllow){  
+            stocks[i].calculateCons();
+        }
+    }
+
+    // Para cada métrica habilitada: ordena e armazena a sequência de IDs
+    if (retAllow){
+
+        sortStocksBy(METRIC_RET);
+        sortedIdsByRet.clear();
+        for (int i = 0; i < size; i++)
+            sortedIdsByRet.pushBack(stocks[i].getIdentifier());
+    }
+    if (avgretAllow){
+
+        sortStocksBy(METRIC_AVGRET);
+        sortedIdsByAvgret.clear();
+        for (int i = 0; i < size; i++)
+            sortedIdsByAvgret.pushBack(stocks[i].getIdentifier());
+    }
+    if (stabAllow){
+
+        sortStocksBy(METRIC_STAB);
+        sortedIdsByStab.clear();
+        for (int i = 0; i < size; i++)
+            sortedIdsByStab.pushBack(stocks[i].getIdentifier());
+    }
+    if (consAllow){
+
+        sortStocksBy(METRIC_CONS);
+        sortedIdsByCons.clear();
+        for (int i = 0; i < size; i++)
+            sortedIdsByCons.pushBack(stocks[i].getIdentifier());
+    }
+}
+
+void Metric::applyWeightFromPreSorted(MetricType type, double weight)
+{
+
+    int N = stocks.getSize();
+
+    // Seleciona o vetor pré-ordenado correto
+    MyVector<int>* sortedIds = nullptr;
+    if(type == METRIC_RET    && retAllow){
+        sortedIds = &sortedIdsByRet;
+    }
+    else if(type == METRIC_AVGRET && avgretAllow){
+        sortedIds = &sortedIdsByAvgret;
+    } 
+    else if(type == METRIC_STAB   && stabAllow){
+        sortedIds = &sortedIdsByStab;
+    }
+    else if(type == METRIC_CONS   && consAllow){
+        sortedIds = &sortedIdsByCons;
+    }
+    else{
+        return; // Não processa métricas desativadas
+    }
+
+    // Aplica pontuação com base na posição pré-ordenada
+    for (int i = 0; i < N; i++)
+    {
+        int stockId = (*sortedIds)[i];
+        double earnedPoints = (double)(N - i) * weight;
+
+        // Busca segura O(N) para garantir que não vamos estourar a memória
+        for (int j = 0; j < N; j++) 
+        {
+            if (stocks[j].getIdentifier() == stockId) 
+            {
+                stocks[j].addScore(earnedPoints);
+                break; // Achou a ação, dá o ponto e para de procurar
+            }
+        }
     }
 }
 

@@ -2,7 +2,7 @@
 #define MANAGER_HPP
 
 #include "client.hpp"
-#include "metrics.hpp"
+#include "stockManager.hpp"
 #include "vector.hpp"
 
 class Manager
@@ -53,7 +53,8 @@ public:
     void printMetricsRestriction();
 
     /* ANALISIS METHODS*/
-    void aplicaPeso(MetricType type, double weight);
+    void updateImmediateOrders();
+    void applyWeightFromPreSorted(MetricType type, double weight);
 };
 
 #endif
