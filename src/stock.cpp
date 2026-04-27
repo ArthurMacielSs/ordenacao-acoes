@@ -182,5 +182,4 @@ void Stock::printPrices()
     {
         std::cout << prices[i] << " ";
     }
-    // std::cout<<prices.getSize() << " " << prices.getCapacity();
 }

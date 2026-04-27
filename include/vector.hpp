@@ -46,7 +46,7 @@ public:
         }
     }
 
-    //Dá instruções para o operador de igualdade 
+    //Define o operador de igualdade para o tad
     MyVector& operator=(const MyVector& other) {
         if (this == &other) {
             return *this; 
@@ -76,11 +76,10 @@ public:
 
     // Define o operador [], para usar vetor[i] como qualquer array
     type& operator[](int index) {
-        // Se os testes forem tentar quebrar o código coloque um  'if (index >= size)' para retornar erros
         return data[index];
     }
 
-    
+    //Define o operador [] para constantes
     const type& operator[](int index) const {
         return data[index];
     }

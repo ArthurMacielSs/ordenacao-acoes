@@ -116,7 +116,6 @@ void Manager::processPontuationRanking()
 
 void Manager::processClientRanking(int clientID)
 {
-
     int clientIndex = -1;
     int size = clients.getSize();
     for (int i = 0; i < size; i++)
@@ -137,7 +136,6 @@ void Manager::processClientRanking(int clientID)
     {
         int currentGlobalStockId = stockManager.getStockIdAt(i);
         
-        // Usa o clientIndex em vez do clientID
         if (clients[clientIndex].hasStock(currentGlobalStockId))
         {
             sortedClientWallet.pushBack(currentGlobalStockId);

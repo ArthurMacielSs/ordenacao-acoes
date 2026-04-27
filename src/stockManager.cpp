@@ -1,22 +1,22 @@
 #include <iostream>
-#include "metrics.hpp"
+#include "stockManager.hpp"
 
-Metric::Metric()
+StockManager::StockManager()
 {
 }
 
-Metric::~Metric()
+StockManager::~StockManager()
 {
 }
 
-void Metric::addStock(int id)
+void StockManager::addStock(int id)
 {
     Stock newStock(id);
     newStock.setWparameter(this->wParameter);
     stocks.pushBack(newStock);
 }
 
-void Metric::printStocks()
+void StockManager::printStocks()
 {
     int size = stocks.getSize();
     for (int i = 0; i < size; i++)
@@ -26,7 +26,7 @@ void Metric::printStocks()
     std::cout << "\n";
 }
 
-void Metric::setWparameter(int wParameter)
+void StockManager::setWparameter(int wParameter)
 {
     this->wParameter = wParameter;
     int size = stocks.getSize();
@@ -35,7 +35,7 @@ void Metric::setWparameter(int wParameter)
         stocks[i].setWparameter(wParameter);
     }
 }
-void Metric::setStockPrice(int stockId, double price)
+void StockManager::setStockPrice(int stockId, double price)
 {
     int size = stocks.getSize();
     for (int i = 0; i < size; i++)
@@ -48,7 +48,7 @@ void Metric::setStockPrice(int stockId, double price)
     }
 }
 
-void Metric::printPrices()
+void StockManager::printPrices()
 {
     int size = stocks.getSize();
     for (int i = 0; i < size; i++)
@@ -58,7 +58,7 @@ void Metric::printPrices()
     }
 }
 
-void Metric::setMetricsRestriction(int ret, int avgret, int stab, int cons)
+void StockManager::setMetricsRestriction(int ret, int avgret, int stab, int cons)
 {
     retAllow = ret;
     avgretAllow = avgret;
@@ -66,24 +66,24 @@ void Metric::setMetricsRestriction(int ret, int avgret, int stab, int cons)
     consAllow = cons;
 }
 
-int Metric::getRet()
+int StockManager::getRet()
 {
     return retAllow;
 }
-int Metric::getAvgret()
+int StockManager::getAvgret()
 {
     return avgretAllow;
 }
-int Metric::getStab()
+int StockManager::getStab()
 {
     return stabAllow;
 }
-int Metric::getCons()
+int StockManager::getCons()
 {
     return consAllow;
 }
 
-void Metric::printMetricsRestriction()
+void StockManager::printMetricsRestriction()
 {
     std::cout << "ret " << getRet();
     std::cout << "avgret " << getAvgret();
@@ -91,7 +91,7 @@ void Metric::printMetricsRestriction()
     std::cout << "cons " << getCons();
 }
 
-void Metric::restartPontuation()
+void StockManager::restartPontuation()
 {
     int size = stocks.getSize();
     for (int i = 0; i < size; i++)
@@ -100,7 +100,7 @@ void Metric::restartPontuation()
     }
 }
 
-void Metric::processMetricRanking(MetricType type, double weight)
+void StockManager::processMetricRanking(MetricType type, double weight)
 {
 
     if (type == METRIC_RET && retAllow == 1)
@@ -151,7 +151,7 @@ void Metric::processMetricRanking(MetricType type, double weight)
     }
 }
 
-double Metric::getMetricValue(const Stock &stock, MetricType type)
+double StockManager::getMetricValue(const Stock &stock, MetricType type)
 {
     if (type == METRIC_RET)
     {
@@ -177,7 +177,7 @@ double Metric::getMetricValue(const Stock &stock, MetricType type)
 }
 
 //Merge sort para ordenar do maior para o menor, o id é o critério de desempate
-void Metric::merge(int left, int mid, int right, MetricType type)
+void StockManager::merge(int left, int mid, int right, MetricType type)
 {
     int leftArraySize = mid - left + 1;
     int rightArraySize = right - mid;
@@ -242,7 +242,7 @@ void Metric::merge(int left, int mid, int right, MetricType type)
     delete[] rightArray;
 }
 
-void Metric::mergeSort(int left, int right, MetricType type)
+void StockManager::mergeSort(int left, int right, MetricType type)
 {
     if (left >= right)
         return;
@@ -252,7 +252,7 @@ void Metric::mergeSort(int left, int right, MetricType type)
     merge(left, mid, right, type);
 }
 
-void Metric::sortStocksBy(MetricType type)
+void StockManager::sortStocksBy(MetricType type)
 {
     if (stocks.getSize() > 1)
     {
@@ -260,16 +260,16 @@ void Metric::sortStocksBy(MetricType type)
     }
 }
 
-int Metric::getStocksCount() const
+int StockManager::getStocksCount() const
 {
     return stocks.getSize();
 }
-int Metric::getStockIdAt(int index) const
+int StockManager::getStockIdAt(int index) const
 {
     return stocks[index].getIdentifier();
 }
 
-double Metric::getStockScore(int id) const
+double StockManager::getStockScore(int id) const
 {
     int size = stocks.getSize();
     for (int i = 0; i < size; i++)
@@ -282,12 +282,11 @@ double Metric::getStockScore(int id) const
     return 0.0;
 }
 
-//AAAAAAAAAAAAAAAAAAAAAAAAAAA
-void Metric::updateImmediateSortedOrders()
+//funções utilizadas na estratégia imediata
+void StockManager::updateImmediateSortedOrders()
 {
     int size = stocks.getSize();
 
-    // Recalcula todas as métricas habilitadas para cada ação
     for (int i = 0; i < size; i++)
     {
         if (retAllow){
@@ -304,7 +303,6 @@ void Metric::updateImmediateSortedOrders()
         }
     }
 
-    // Para cada métrica habilitada: ordena e armazena a sequência de IDs
     if (retAllow){
 
         sortStocksBy(METRIC_RET);
@@ -335,12 +333,11 @@ void Metric::updateImmediateSortedOrders()
     }
 }
 
-void Metric::applyWeightFromPreSorted(MetricType type, double weight)
+void StockManager::applyWeightFromPreSorted(MetricType type, double weight)
 {
 
-    int N = stocks.getSize();
+    int stocksSize = stocks.getSize();
 
-    // Seleciona o vetor pré-ordenado correto
     MyVector<int>* sortedIds = nullptr;
     if(type == METRIC_RET    && retAllow){
         sortedIds = &sortedIdsByRet;
@@ -358,19 +355,17 @@ void Metric::applyWeightFromPreSorted(MetricType type, double weight)
         return; // Não processa métricas desativadas
     }
 
-    // Aplica pontuação com base na posição pré-ordenada
-    for (int i = 0; i < N; i++)
+    for (int i = 0; i < stocksSize; i++)
     {
         int stockId = (*sortedIds)[i];
-        double earnedPoints = (double)(N - i) * weight;
+        double earnedPoints = (double)(stocksSize - i) * weight;
 
-        // Busca segura O(N) para garantir que não vamos estourar a memória
-        for (int j = 0; j < N; j++) 
+        for (int j = 0; j < stocksSize; j++) 
         {
             if (stocks[j].getIdentifier() == stockId) 
             {
                 stocks[j].addScore(earnedPoints);
-                break; // Achou a ação, dá o ponto e para de procurar
+                break; 
             }
         }
     }

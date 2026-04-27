@@ -39,7 +39,6 @@ int main()
             SeparetedLineIterator >> wParameter;
             std::string metrics;
             int ret = 0, avgret = 0, stab = 0, cons = 0;
-            // std::cout << wParameter;
             while (SeparetedLineIterator >> metrics)
             {
                 if (metrics == "RET")
@@ -68,7 +67,6 @@ int main()
             int userId;
             SeparetedLineIterator >> userId;
             manager.createClient(userId);
-            // std::cout << userId;
         }
 
         else if (command == 'A')
@@ -76,7 +74,6 @@ int main()
             int stockId;
             SeparetedLineIterator >> stockId;
             manager.createStock(stockId);
-            // std::cout << stockId;
         }
 
         else if (command == 'P')
@@ -112,9 +109,6 @@ int main()
 
         else if (command == 'Q')
         {
-            // manager.printClientsStocks();
-            // manager.printAllStocks();
-
             int consultId, clientId, stockQuantity, metricsQuantity;
 
             SeparetedLineIterator >> consultId >> clientId >> stockQuantity >> metricsQuantity;
@@ -146,10 +140,10 @@ int main()
                 {
                     type = METRIC_CONS;
                 }
-
+                //Se for estratégia imediata aplica o peso nos vetores pre ordenados, se não processa o ranking de cada métrica (ordenando o vetor na hora), para a estrategia sob demanda
                 if (instantEstrategy)
                 {
-                    manager.applyWeightFromPreSorted(type, weight); // ✅ usa ordem pré-calculada: O(N)
+                    manager.applyWeightFromPreSorted(type, weight); 
                 }
                 else
                 {
@@ -160,7 +154,6 @@ int main()
             manager.processPontuationRanking();
             manager.processClientRanking(clientId);
             manager.printResults(clientId, consultId, stockQuantity);
-            // std::cout << "\n";
         }
 
         else
@@ -168,12 +161,6 @@ int main()
             std::cout << "Unknown command letter: " << command << "\n";
         }
     }
-    // funções que usei para teste incremental
-    //  manager.printAllClients();
-    //  manager.printAllStocks();
-    //  manager.printPrices();
-    //  manager.printClientsStocks();
-    //  manager.printMetricsRestriction();
 
     // Processamento de tempo com setprecision
     auto end = std::chrono::high_resolution_clock::now();

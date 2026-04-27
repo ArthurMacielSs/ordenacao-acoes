@@ -1,3 +1,4 @@
+//A DESCRIÇÃO DAS FUNÇÕES ESTÁ PRESENTE NO RELATÓRIO E NO CÓDIGO MANAGER.HPP
 #ifndef STOCKMANAGER_HPP
 #define STOCKMANAGER_HPP
 
@@ -32,8 +33,8 @@ private:
 
 public:
     StockManager();
+    ~StockManager();
 
-    StockManager();
     void sortStocksBy(MetricType type);
 
     void setMetricsRestriction(int ret, int avgret, int stab, int cons);
@@ -68,7 +69,7 @@ public:
     void printStocks();
     void printMetricsRestriction();
 
-    /*MÉTODOS PARA COTAÇÃO INSTANTÂNEA*/
+    /*MÉTODOS PARA COTAÇÃO IMEDIATA*/
     void updateImmediateSortedOrders();
     void applyWeightFromPreSorted(MetricType type, double weight);
 };
